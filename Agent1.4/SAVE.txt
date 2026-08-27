@@ -1,0 +1,7 @@
+Agent 1.4 — 22 Aug 2026 ~1:12 PM CT
+VERSION 1.4.0
+Tree renamed Agent1.4. SAVE control on the desk. 237 tests + tools/audit_desk.py 29 live checks (checked 25 Aug 2026).
+
+Paper book, ledger snapshot, X Money, walk-forward, decision archive included.
+Live stays OFF. No API keys.
+Folder name is Agent1.4.

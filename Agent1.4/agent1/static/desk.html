@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1400" />
+  <title>AGENT 1.4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/desk.css?v=101" />
+</head>
+<body>
+  <div id="stale" class="stale" hidden>PROCESS STALE — heartbeat older than three minutes. Watchdog should restart paper if the lock is free.</div>
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <polygon points="16,3 29,28 3,28" fill="none" stroke="#e8b86d" stroke-width="1.6"/>
+        <path d="M16 10 L22 24 H10 Z" fill="none" stroke="#e8b86d" stroke-width="1.2"/>
+      </svg>
+      <div class="brand-type">AGENT 1.4</div>
+      <a class="save-dl" href="/Agent1.4.zip" download="Agent1.4.zip">SAVE</a>
+      <div class="updown" title="session uptime and last / current downtime">
+        <div class="ud up">
+          <span class="kicker">UP</span>
+          <span id="up-timer" class="ud-num">—</span>
+        </div>
+        <div class="ud down">
+          <span class="kicker">DOWN</span>
+          <span id="down-timer" class="ud-num">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="mode">
+      <svg class="wave" viewBox="0 0 24 12" aria-hidden="true">
+        <polyline class="wave-line" points="0,6 3,6 5,2 8,10 11,4 14,8 17,6 24,6" fill="none" stroke="#e8b86d" stroke-width="1.2"/>
+      </svg>
+      <span id="mode-line">PAPER • NO QUEUE • KRAKEN REHEARSAL • 1D</span>
+    </div>
+    <div class="top-metrics">
+      <div class="metric equity">
+        <div class="kicker">EQUITY <span class="kicker-dim">(FLATTEN NOW)</span> <span id="equity-flag" class="kicker-dim"></span></div>
+        <div id="equity" class="big-num">—</div>
+      </div>
+      <div class="metric">
+        <div class="kicker">TODAY</div>
+        <div id="day-usd" class="mid-num">—</div>
+      </div>
+      <div class="metric">
+        <div class="kicker">DAY P&amp;L</div>
+        <div id="day-pnl" class="mid-num">—</div>
+      </div>
+      <div class="metric hb">
+        <div class="kicker">HEARTBEAT</div>
+        <div class="hb-row">
+          <span id="hb-dot" class="dot" aria-hidden="true"><svg class="hb-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <span id="hb-age" class="mid-num">—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="scan" id="scan-strip">
+    <div class="scan-row">
+      <span id="scan-pip" class="scan-pip"></span>
+      <span id="scan-label" class="scan-label">SCANNING</span>
+      <span id="scan-meta" class="scan-meta">—</span>
+      <span id="scan-regime" class="regime-chip">—</span>
+      <span id="scan-reason" class="scan-reason"></span>
+      <a class="live-open" id="live-open" href="#live-gate">LIVE</a>
+      <svg class="scan-flag" viewBox="0 0 19 10" width="56" height="30" aria-label="United States" role="img">
+        <rect width="19" height="10" fill="#BF0A30"/>
+        <g fill="#fff">
+          <rect y="0.77" width="19" height="0.77"/>
+          <rect y="2.31" width="19" height="0.77"/>
+          <rect y="3.85" width="19" height="0.77"/>
+          <rect y="5.38" width="19" height="0.77"/>
+          <rect y="6.92" width="19" height="0.77"/>
+          <rect y="8.46" width="19" height="0.77"/>
+        </g>
+        <rect width="7.6" height="5.38" fill="#002868"/>
+        <g fill="#fff">
+          <circle cx="1.0" cy="0.85" r="0.28"/><circle cx="2.3" cy="0.85" r="0.28"/><circle cx="3.6" cy="0.85" r="0.28"/><circle cx="4.9" cy="0.85" r="0.28"/><circle cx="6.2" cy="0.85" r="0.28"/>
+          <circle cx="1.65" cy="1.85" r="0.28"/><circle cx="2.95" cy="1.85" r="0.28"/><circle cx="4.25" cy="1.85" r="0.28"/><circle cx="5.55" cy="1.85" r="0.28"/>
+          <circle cx="1.0" cy="2.85" r="0.28"/><circle cx="2.3" cy="2.85" r="0.28"/><circle cx="3.6" cy="2.85" r="0.28"/><circle cx="4.9" cy="2.85" r="0.28"/><circle cx="6.2" cy="2.85" r="0.28"/>
+          <circle cx="1.65" cy="3.85" r="0.28"/><circle cx="2.95" cy="3.85" r="0.28"/><circle cx="4.25" cy="3.85" r="0.28"/><circle cx="5.55" cy="3.85" r="0.28"/>
+          <circle cx="1.0" cy="4.75" r="0.28"/><circle cx="2.3" cy="4.75" r="0.28"/><circle cx="3.6" cy="4.75" r="0.28"/><circle cx="4.9" cy="4.75" r="0.28"/><circle cx="6.2" cy="4.75" r="0.28"/>
+        </g>
+      </svg>
+    </div>
+    <div id="scan-sweep" class="scan-sweep"></div>
+  </section>
+
+  <section class="ticker" id="ticker-strip">
+    <div class="hist-tape-wrap">
+      <div id="hist-tape" class="hist-tape"></div>
+    </div>
+    <div id="hist-sweep" class="hist-sweep"></div>
+  </section>
+
+  <section class="treasury" id="treasury-strip">
+    <div class="treasury-main">
+      <div class="treasury-head">
+        <div class="strip-kicker">TREASURY</div>
+        <div class="treasury-metrics">
+          <div class="t-cell"><div class="kicker">ALLOCATED</div><div id="t-alloc" class="t-num">—</div></div>
+          <div class="t-cell"><div class="kicker">CASH</div><div id="t-cash" class="t-num">—</div></div>
+          <div class="t-cell"><div class="kicker">IN SEATS</div><div id="t-seats" class="t-num">—</div></div>
+          <div class="t-cell"><div class="kicker">SWEEPABLE</div><div id="t-sweep" class="t-num">—</div></div>
+          <div class="t-cell"><div class="kicker">LAST SWEEP</div><div id="t-last-swp" class="t-num">$0.00</div></div>
+        </div>
+        <div class="treasury-held">
+          <div class="kicker">HELD</div>
+          <div id="held-bubbles" class="held-bubbles"></div>
+        </div>
+        <div id="t-banner" class="treasury-banner">
+          <span class="banner-cell">
+            <span class="kicker">PAPER SEED</span>
+            <span id="t-banner-seed" class="t-num">—</span>
+          </span>
+          <span class="banner-cell">
+            <span class="kicker">RESERVE</span>
+            <span id="t-reserve" class="t-num">—</span>
+          </span>
+          <span class="banner-cell">
+            <span class="kicker">LAST DEPOSIT</span>
+            <span id="t-last-dep" class="t-note">—</span>
+          </span>
+          <span class="banner-cell">
+            <span class="kicker">NEXT RUNG</span>
+            <span id="t-rung" class="t-num">$0 of $1,000</span>
+          </span>
+          <span class="banner-cell">
+            <span class="kicker">BANKED <span class="kicker-dim">(NOTEBOOK)</span></span>
+            <span id="t-banked" class="t-num">$0.00</span>
+          </span>
+        </div>
+      </div>
+      <div class="coin-pit" id="coin-pit" aria-hidden="true">
+        <canvas id="coin-pit-c"></canvas>
+      </div>
+    </div>
+    <aside class="ledger" id="ledger">
+      <div class="ledger-head">
+        <div class="ledger-wordmark" aria-label="Ledger">
+          <svg class="ledger-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2.4" y="2.4" width="27.2" height="27.2" rx="3.4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+            <path fill="currentColor" d="M9.2 8.2h14.1v5.2H14.6V23.8H9.2z"/>
+          </svg>
+          <span class="ledger-wordmark-type">Ledger</span>
+          <span class="ledger-cold">COLD</span>
+          <span id="ledger-pip" class="x-pip" title="live marks"></span>
+        </div>
+      </div>
+      <div class="x-cell ledger-total-row"><span class="kicker">TOTAL</span><span id="ledger-total" class="t-num x-bal">—</span></div>
+      <div class="x-cell ledger-pnl-row"><span id="ledger-pnl-pct" class="t-num">—</span><span id="ledger-pnl" class="t-num">—</span><span class="kicker ledger-24h">24H</span></div>
+      <div class="kicker ledger-movers-kicker">24H</div>
+      <div id="ledger-movers" class="ledger-movers"></div>
+      <div id="ledger-rows" class="ledger-rows" title="qty from snapshot · scroll for the rest"></div>
+      <div id="ledger-note" class="x-note">qty · cold · scroll</div>
+    </aside>
+    <aside class="x-money" id="x-money">
+      <div class="x-money-head">
+        <div class="x-wordmark" aria-label="X Money">
+          <svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.995-9.17L1.254 2.25H8.08l4.713 5.615zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="x-wordmark-money">Money</span>
+          <span id="x-pip" class="x-pip" title="live accrual"></span>
+        </div>
+        <div class="x-cell"><span class="kicker">BALANCE</span><span id="x-bal" class="t-num x-bal up">—</span></div>
+        <div class="x-cell roll"><span class="kicker">THIS HOUR</span><span id="x-hour" class="t-num up x-roll">—</span></div>
+        <div class="x-cell roll"><span class="kicker">TODAY</span><span id="x-today" class="t-num up x-roll">—</span></div>
+        <div class="x-cell"><span class="kicker">THIS MONTH</span><span id="x-month" class="t-num up">—</span></div>
+        <div class="x-cell"><span class="kicker">LIFETIME EARNINGS</span><span id="x-life" class="t-num x-life">—</span></div>
+        <div class="x-cell"><span class="kicker">EARNING</span><span id="x-apy" class="t-num up">—</span></div>
+        <div class="x-cell"><span class="kicker">DAILY</span><span id="x-daily" class="t-num up">—</span></div>
+        <div id="x-note" class="x-note">6% posts at month end · midnight rolls today into this month</div>
+      </div>
+      <div class="jail" id="crypto-jail">
+        <div class="jail-kicker">CRYPTO JAIL <span id="jail-count" class="kicker-dim">EMPTY</span></div>
+        <div class="coin-pit jail-pit" id="x-pit" aria-hidden="true">
+          <canvas id="x-pit-c"></canvas>
+          <div class="jail-bars" aria-hidden="true"></div>
+        </div>
+        <div id="jail-note" class="x-note">empty — five scans with no Kraken sell to lock</div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="cubes" id="cube-strip">
+    <div class="strip-kicker">TAPE</div>
+    <div id="cube-row" class="cube-row"></div>
+  </section>
+
+  <section class="cubes markets" id="market-strip">
+    <div class="strip-kicker">MARKETS</div>
+    <div id="market-row" class="cube-row"></div>
+  </section>
+
+  <section class="historian" id="historian-strip">
+    <div class="hist-head">
+      <div class="strip-kicker">HISTORIAN</div>
+      <p class="hist-credo">You are the crypto historian. You know the story. You do not trade.</p>
+    </div>
+    <div id="hist-story" class="hist-story"></div>
+  </section>
+
+  <section class="costs" id="costs-strip">
+    <div class="strip-kicker">COSTS <span class="kicker-dim">ALWAYS SHOWN · NOT A 1040</span></div>
+    <div id="costs-law" class="costs-law">80 BPS IN · 80 BPS OUT · 1.60% ROUND TRIP · IF-LIVE TAX ON WINS · NOT A 1040</div>
+    <div id="costs-empty" class="costs-empty">$0.00 fees · $0.00 spread · $0.00 if-live tax — no fills yet</div>
+    <div id="costs-grid" class="costs-board">
+      <div class="costs-head-row">
+        <div class="costs-label"></div>
+        <div class="title">TODAY <span class="sub">UTC</span></div>
+        <div class="title">SINCE SEED <span class="sub">THIS BOOK</span></div>
+        <div class="title">UNREALIZED <span class="sub">IF FLAT NOW · EXIT FEE</span></div>
+      </div>
+      <div class="costs-row costs-hero">
+        <div class="costs-label">PAPER AFTER FEES</div>
+        <div id="c-td-netfs" class="pnl-num">—</div>
+        <div id="c-all-netfs" class="pnl-num">—</div>
+        <div id="c-un-netfs" class="pnl-num">—</div>
+      </div>
+      <div class="costs-row">
+        <div class="costs-label">ALL-IN IF-LIVE</div>
+        <div id="c-td-nett" class="pnl-num">—</div>
+        <div id="c-all-nett" class="pnl-num">—</div>
+        <div id="c-un-nett" class="pnl-num">—</div>
+      </div>
+      <div class="costs-row">
+        <div class="costs-label">FEES 80 BPS EACH SIDE</div>
+        <div id="c-td-fees" class="cost-num">—</div>
+        <div id="c-all-fees" class="cost-num">—</div>
+        <div id="c-un-fees" class="cost-num">—</div>
+      </div>
+      <div class="costs-row">
+        <div class="costs-label">SPREAD VS MID <span class="kicker-dim">NOTE</span></div>
+        <div id="c-td-slip" class="cost-num">—</div>
+        <div id="c-all-slip" class="cost-num">—</div>
+        <div id="c-un-slip" class="cost-num">—</div>
+      </div>
+      <div class="costs-row">
+        <div class="costs-label">IF-LIVE TAX ON WINS</div>
+        <div id="c-td-tax" class="cost-num">—</div>
+        <div id="c-all-tax" class="cost-num">—</div>
+        <div id="c-un-tax" class="cost-num">—</div>
+      </div>
+      <div class="costs-row">
+        <div class="costs-label">GROSS PRICE MOVE <span class="kicker-dim">BEFORE FEES</span></div>
+        <div id="c-td-gross" class="cost-num muted">—</div>
+        <div id="c-all-gross" class="cost-num muted">—</div>
+        <div id="c-un-gross" class="cost-num muted">—</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="desk">
+    <section class="panel left">
+      <div class="panel-head">
+        <span class="title">EQUITY</span>
+        <span class="sub">LAST SCANS</span>
+      </div>
+      <svg id="equity-spark" class="spark-lg" viewBox="0 0 240 88" preserveAspectRatio="none"></svg>
+      <div id="watches" class="watches"></div>
+      <div class="funding">
+        <div class="kicker">FUNDING (8H)</div>
+        <div id="funding" class="mid-num">—</div>
+      </div>
+    </section>
+
+    <section class="panel center">
+      <div class="panel-head">
+        <span class="title">OPEN SEATS</span>
+        <span id="seat-count" class="sub"></span>
+      </div>
+      <table class="seats">
+        <thead>
+          <tr>
+            <th>PAIR</th>
+            <th>STRATEGY</th>
+            <th class="num">ENTRY</th>
+            <th class="num">MARK</th>
+            <th class="num">P&amp;L</th>
+            <th>COST TICKET</th>
+          </tr>
+        </thead>
+        <tbody id="seats-body"></tbody>
+      </table>
+      <div id="seats-empty" class="empty" hidden>
+        <div class="empty-kicker" id="seats-empty-kicker">SCANNING</div>
+        <p id="seats-empty-copy"></p>
+      </div>
+    </section>
+
+    <section class="panel right">
+      <div class="panel-head">
+        <span class="title">DECISIONS</span>
+        <span id="decisions-sub" class="sub">ENGLISH</span>
+      </div>
+      <ol id="decisions" class="log"></ol>
+      <div id="decisions-empty" class="empty" hidden>
+        <div class="empty-kicker">QUIET</div>
+        <p>no decisions yet — the next closed candle writes the first line</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div id="venues" class="venues"></div>
+    <div id="foot-stats" class="foot-stats"></div>
+  </footer>
+  <div id="live-gate" class="live-gate" hidden>
+    <div class="live-card">
+      <div class="live-kicker">FAILSAFE</div>
+      <p class="live-lead">This is the paper book. Live is a second desk. Wrong or missing information keeps the agent paper.</p>
+      <label class="live-field">Confirm sentence
+        <input id="live-phrase" type="text" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="live-actions">
+        <a class="live-check" id="live-check" href="#live-gate">CHECK</a>
+        <a class="live-close" id="live-close" href="#scan-strip">CLOSE</a>
+      </div>
+      <div id="live-msg" class="live-msg"></div>
+    </div>
+  </div>
+  <script src="/desk.js?v=103"></script>
+</body>
+</html>

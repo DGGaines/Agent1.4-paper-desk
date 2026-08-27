@@ -1,0 +1,52 @@
+Agent 1.4 — one clock per number. Desk reader rewrite.
+
+LEDGER TOTAL $
+  live qty × Kraken last (dust stays at the 10:23 CT snapshot).
+  This is the bag. It should sit within a few dollars of Ledger Live.
+
+LEDGER 24H % and $
+  (now − 24h ago) / 24h ago. 24h ago is Kraken 15-minute close 96 bars back.
+  Short OHLC is not a 24h number — the cell is blank, not UTC midnight.
+  Same formula Ledger Live prints under "24 hours". Different market feed
+  will not pin to the penny.
+
+LEDGER MOVERS
+  BTC, XRP, XLM, HBAR, DOGE. Last price + 24h $. Not vs-shot.
+
+LEDGER VS SHOT
+  live USD minus usd_at_shot in ledger.json (10:23 CT snapshot). Not 24h.
+
+LEDGER ROW %
+  that coin's Kraken 24h. Color follows 24h, not vs-shot.
+
+TAPE / WATCHES / SEATS MARK / LEDGER LAST / PIT %
+  One named coin, one Kraken last, one Kraken 24h (15-minute close 96 bars back).
+  Cube not in yet: blank. Not a second feed. Not UTC midnight.
+  Seat P&L on OPEN SEATS is flatten (bid − slip − fee). That is not the last print.
+
+MARKETS / VENUES
+  one cube is one feed. % is that feed's last vs the hourly close 24 hours back.
+
+X MONEY
+  Python accrue() is the book. THIS MONTH = posted + closed Chicago days + today.
+  The desk only replaces the stale "today" slice so the cents still tick.
+
+DECISIONS
+  18 newest on the panel. The rest is data/paper/archive/decisions.txt.
+  SQLite keeps every line. Archive is written after persist, not on every paint.
+
+UP / DOWN
+  book's first boot in uptime.json. A process restart or a page refresh
+  does not reset UP. DOWN is the last (or current) gap. Not market.
+
+COSTS
+  GROSS PRICE MOVE is the move only, no fee inside it.
+  FEES on TODAY / SINCE SEED is every fee paid in that window, both sides.
+  FEES on UNREALIZED is the exit fee still to pay — the entry fee already left
+  cash and is counted once, under SINCE SEED.
+  AFTER FEES = GROSS - FEES. SPREAD VS MID is a note: it is already inside the
+  fill price and is never subtracted twice.
+  SINCE SEED after fees + UNREALIZED after fees = flatten - seed.
+
+Paper equity is flatten-now (cash + seats minus round-trip fees/spread).
+It is not the Ledger bag and it is not X Money.

@@ -1,0 +1,40 @@
+Agent 1.4 — 22 Aug 2026 desk reader rewrite. One clock per widget. No overlays.
+
+One book. Python owns /api/state. The desk is a reader. Clocks are named in CLOCKS.txt.
+
+Paper only. Live stays off. No keys in this zip.
+
+237 tests (checked 25 Aug 2026). From this folder: pip install -r requirements.txt && python -m pytest tests/ -q
+
+Green tests are not the check. With the desk running: python tools/audit_desk.py
+That refetches Kraken and Coinbase here, compares them to what the desk is
+painting, makes the desk's own numbers add up (costs panel = equity, one last
+print per coin, chart point = flatten), and re-tests the loop's own gates on the
+live book (halt, seat count, spot-only seats, no jailed seat, paper mode).
+29 checks. A check that could not run prints UNPROVEN and exits 1 — silence is
+not a pass. What it does NOT prove: entry and exit decisions. Those are pytest.
+
+What this pass is:
+- Fill tape is Kraken. New entries stop if Kraken is dead. Coinbase/OKX are cross-checks.
+- One cube is one feed. Venue % is last vs hourly close 24 hours back — same window on Kraken, Coinbase, OKX.
+- LEDGER TOTAL is live qty × Kraken last. 24H is (now − 24h ago) / 24h ago from spark[0] of 96×15m bars. Short OHLC leaves the cell blank. VS SHOT is the 10:23 CT snapshot. Those are three numbers, labeled.
+- LEDGER MOVERS are BTC, XRP, XLM, HBAR, DOGE — last price + 24h $. Not vs-shot. BTC first.
+- TAPE, watches, seats MARK, ledger last, and pit % share one Kraken last and one Kraken 24h for a named coin. Cube not in yet is blank. Seat P&L stays flatten.
+- cube_tape latches the last print live until 90s, then STALE, then DOWN at 300s. A failed fetch does not blank a live cube.
+- /api/state does not call CoinGecko. The desk has no tickerMap. One clock per widget.
+- X MONEY: principal and lifetime frozen until the Chicago month rolls. THIS MONTH is posted + closed days + today. Midnight posts today into this month. The desk does not restep today on a 86400 window.
+- DECISIONS: 18 live pair lines on the panel. PORTFOLIO heartbeats stay in SQLite/archive. Footer stays put.
+- UP/DOWN is the book's first boot, not this process. Refresh does not reset it. DOWN is the last (or current) gap.
+- Spread > 50 bps = no seat. 80 bps Kraken Pro Tier 1 taker. Flatten omits unmarked seats and blocks new buys that step.
+- Status bind is 127.0.0.1. The gate is the peer, not the Host header.
+- Body scroll is unlocked. Both pits run at the same speed.
+
+What this pass is not:
+- Not live. Flipping a flag does not send an order. LIVE on the desk cannot arm this book.
+- Not a Ledger USB and not an X login.
+- Not a promise that Kraken 24h will equal Ledger Live 24h to the penny.
+
+Run: python main.py
+Desk: http://127.0.0.1:8787/
+
+Read CLOCKS.txt and WHAT_COULD_GO_WRONG.md before you hunt.

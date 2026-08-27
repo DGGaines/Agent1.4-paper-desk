@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1400" />
+  <title>AGENT 1.3 — ledger strip preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./desk.css?v=39" />
+  <style>
+    html, body { height: auto; min-height: 100%; }
+    body { overflow: hidden; }
+    .preview-crop { padding-bottom: 8px; }
+  </style>
+</head>
+<body class="reg-trend">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <polygon points="16,3 29,28 3,28" fill="none" stroke="#e8b86d" stroke-width="1.6"/>
+        <path d="M16 10 L22 24 H10 Z" fill="none" stroke="#e8b86d" stroke-width="1.2"/>
+      </svg>
+      <div class="brand-type">AGENT 1.3</div>
+    </div>
+    <div class="mode">
+      <svg class="wave" viewBox="0 0 24 12" aria-hidden="true">
+        <polyline class="wave-line" points="0,6 3,6 5,2 8,10 11,4 14,8 17,6 24,6" fill="none" stroke="#e8b86d" stroke-width="1.2"/>
+      </svg>
+      <span>PAPER • KRAKEN REHEARSAL • 1D</span>
+    </div>
+    <div class="top-metrics">
+      <div class="metric equity">
+        <div class="kicker">EQUITY <span class="kicker-dim">(FLATTEN NOW)</span></div>
+        <div class="big-num">$5,000.00</div>
+      </div>
+      <div class="metric">
+        <div class="kicker">TODAY</div>
+        <div class="mid-num">$0.00</div>
+      </div>
+      <div class="metric">
+        <div class="kicker">DAY P&L</div>
+        <div class="mid-num">0.00%</div>
+      </div>
+      <div class="metric hb">
+        <div class="kicker">HEARTBEAT</div>
+        <div class="hb-row">
+          <span class="dot" aria-hidden="true"><svg class="hb-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <span class="mid-num">12s</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="scan">
+    <div class="scan-row">
+      <span class="scan-pip"></span>
+      <span class="scan-label">SCANNING</span>
+      <span class="scan-meta">40 PAIRS · LAST PASS 10:44 PM</span>
+      <span class="regime-chip">TREND</span>
+      <span class="scan-reason">BTC above SMA50 4h</span>
+    </div>
+  </section>
+
+  <section class="treasury preview-crop" id="treasury-strip">
+    <div class="treasury-main">
+      <div class="strip-kicker">TREASURY</div>
+      <div class="treasury-metrics">
+        <div class="t-cell"><div class="kicker">ALLOCATED</div><div class="t-num">$5,000.00</div></div>
+        <div class="t-cell"><div class="kicker">CASH</div><div class="t-num">$5,000.00</div></div>
+        <div class="t-cell"><div class="kicker">RESERVE</div><div class="t-num">$500.00</div></div>
+        <div class="t-cell"><div class="kicker">IN SEATS</div><div class="t-num">$0.00</div></div>
+        <div class="t-cell"><div class="kicker">SWEEPABLE</div><div class="t-num">$0.00</div></div>
+        <div class="t-cell wide"><div class="kicker">LAST DEPOSIT</div><div class="t-note">paper seed · no Kraken deposit yet</div></div>
+        <div class="t-cell wide"><div class="kicker">LAST SWEEP</div><div class="t-note">—</div></div>
+        <div class="t-cell held-dock">
+          <div class="kicker">HELD</div>
+          <div class="held-bubbles"></div>
+        </div>
+      </div>
+      <div class="treasury-banner">
+        <span>PAPER SEED $5,000 — Kraken deposit is how this becomes real</span>
+      </div>
+    </div>
+    <aside class="ledger live" id="ledger">
+      <div class="ledger-head">
+        <svg class="ledger-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="#e8b86d" stroke-width="1.6"/>
+          <path d="M8 7 h8 v2.2 H10.4 V17 H8 Z" fill="#e8b86d"/>
+        </svg>
+        <div class="kicker">LEDGER <span class="kicker-dim">COLD</span> <span class="x-pip"></span></div>
+      </div>
+      <div class="x-cell ledger-total-row"><span class="kicker">TOTAL</span><span class="t-num x-bal">$20,537.50</span></div>
+      <div class="ledger-rows">
+        <div class="ledger-row up"><span class="asset">XRP</span><span class="usd">$14,026.04</span><span class="chg">+15.0%</span></div>
+        <div class="ledger-row up"><span class="asset">BTC</span><span class="usd">$2,465.93</span><span class="chg">+7.8%</span></div>
+        <div class="ledger-row up"><span class="asset">XLM</span><span class="usd">$1,853.00</span><span class="chg">+4.2%</span></div>
+        <div class="ledger-row up"><span class="asset">HBAR</span><span class="usd">$754.57</span><span class="chg">+5.1%</span></div>
+        <div class="ledger-row up"><span class="asset">DOGE</span><span class="usd">$537.90</span><span class="chg">+11.6%</span></div>
+        <div class="ledger-row up"><span class="asset">LTC</span><span class="usd">$152.97</span><span class="chg">+3.3%</span></div>
+        <div class="ledger-row up"><span class="asset">ADA</span><span class="usd">$117.44</span><span class="chg">+14.0%</span></div>
+      </div>
+      <div class="x-note">cold · scroll</div>
+    </aside>
+    <aside class="x-money live" id="x-money">
+      <div class="kicker">X MONEY <span class="x-pip" title="live accrual"></span></div>
+      <div class="x-cell"><span class="kicker">BALANCE</span><span class="t-num x-bal">$25,225.23</span></div>
+      <div class="x-cell roll"><span class="kicker">THIS HOUR</span><span class="t-num up x-roll">$0.041872</span></div>
+      <div class="x-cell roll"><span class="kicker">TODAY</span><span class="t-num up x-roll">$3.8472</span></div>
+      <div class="x-cell"><span class="kicker">THIS MONTH</span><span class="t-num up">$83.12</span></div>
+      <div class="x-cell"><span class="kicker">LIFETIME EARNINGS</span><span class="t-num x-life">$0.23</span></div>
+      <div class="x-cell"><span class="kicker">EARNING</span><span class="t-num up">6.00%</span></div>
+      <div class="x-note">APY live from money.x.com · ≈ $4.15/day · snapshot 2026-08-20 00:00 CT</div>
+    </aside>
+  </section>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X MONEY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0c1220;
+      --line: rgba(232, 184, 109, 0.20);
+      --amber: #e8b86d;
+      --amber-dim: rgba(232, 184, 109, 0.55);
+      --ink: #d6dce8;
+      --muted: #6d778c;
+      --up: #3dd68c;
+      --down: #ff5d6c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+    button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+    .wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 48px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--amber);
+      letter-spacing: 0.28em;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .mark { width: 20px; height: 20px; }
+    .cube {
+      width: min(420px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 22px 22px 18px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .kicker {
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+    }
+    .pip {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--up);
+      box-shadow: 0 0 8px rgba(90, 196, 122, 0.7);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .amount {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .amount label { color: var(--muted); font-size: 10px; letter-spacing: 0.16em; }
+    .amount-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .dollar { color: var(--up); font-size: 22px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .amount input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--up);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 500;
+      text-shadow: 0 0 14px rgba(61, 214, 140, 0.42);
+      min-width: 0;
+      width: 100%;
+    }
+    .rows { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .row .k { color: var(--amber); font-size: 10px; letter-spacing: 0.16em; }
+    .row .v {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--up);
+    }
+    .row.bal .v {
+      font-size: 22px;
+      text-shadow: 0 0 14px rgba(61, 214, 140, 0.42);
+    }
+    .row.life .v { color: var(--amber); }
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      line-height: 1.45;
+    }
+    .mail {
+      width: min(420px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 16px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mail input[type="email"] {
+      background: #0a101c;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      padding: 10px 12px;
+      min-height: 44px;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      background: #14120c;
+      color: var(--amber);
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .btn.primary {
+      background: #1a140c;
+      border-color: var(--amber);
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .status {
+      min-height: 1.2em;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    .status.ok { color: var(--up); }
+    .status.err { color: var(--down); }
+    .clock {
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    a.desk {
+      color: var(--amber-dim);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    a.desk:hover { color: var(--amber); }
+    @media (prefers-reduced-motion: reduce) {
+      .pip { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <polygon points="16,3 29,28 3,28" fill="none" stroke="#e8b86d" stroke-width="1.6"/>
+      </svg>
+      AGENT 1.3
+    </div>
+    <section class="cube" aria-label="X Money cube">
+      <div class="head">
+        <div class="kicker">X MONEY <span class="pip" title="live accrual"></span></div>
+        <div class="clock" id="clock">—</div>
+      </div>
+      <div class="amount">
+        <label for="principal">BALANCE — type the dollar amount</label>
+        <div class="amount-row">
+          <span class="dollar">$</span>
+          <input id="principal" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" value="" />
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row bal"><span class="k">BALANCE</span><span class="v" id="bal">—</span></div>
+        <div class="row"><span class="k">THIS HOUR</span><span class="v" id="hour">—</span></div>
+        <div class="row"><span class="k">TODAY</span><span class="v" id="today">—</span></div>
+        <div class="row"><span class="k">THIS MONTH</span><span class="v" id="month">—</span></div>
+        <div class="row life"><span class="k">LIFETIME EARNINGS</span><span class="v" id="life">—</span></div>
+        <div class="row"><span class="k">EARNING</span><span class="v" id="apy">6.00%</span></div>
+        <div class="row"><span class="k">DAILY</span><span class="v" id="daily">—</span></div>
+      </div>
+      <p class="note">6% credited monthly per Stored Value Account Appendix 3. Daily accrual. Midnight (Chicago) posts today into this month. Balance does not move until the month rolls. Not an X login.</p>
+    </section>
+    <section class="mail" aria-label="Email this cube">
+      <div class="kicker">EMAIL THIS CUBE</div>
+      <input id="to" type="email" placeholder="name@email.com" autocomplete="email" />
+      <div class="actions">
+        <button class="btn primary" id="send" type="button">Email cube</button>
+        <button class="btn" id="copy" type="button">Copy</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+    <a class="desk" href="/desk">Paper desk</a>
+  </div>
+  <script>
+    const APY = 0.06;
+    const YEAR = 365 * 24 * 3600;
+    const KEY = "xmoney.principal";
+
+    function chiParts(d) {
+      const f = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false,
+      });
+      const o = {};
+      for (const p of f.formatToParts(d)) if (p.type !== "literal") o[p.type] = p.value;
+      return o;
+    }
+    function money(n, digits) {
+      if (!Number.isFinite(n)) return "—";
+      const d = digits != null ? digits : (n !== 0 && Math.abs(n) < 0.01 ? 4 : 2);
+      return n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function parseAmount(raw) {
+      const s = String(raw || "").replace(/[^0-9.]/g, "");
+      if (!s) return 0;
+      const n = Number(s);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+    function accrue(principal, now) {
+      const p = chiParts(now);
+      const hourSec = (+p.minute) * 60 + (+p.second) + now.getMilliseconds() / 1000;
+      const daySec = (+p.hour) * 3600 + hourSec;
+      const completedDays = Math.max(0, parseInt(p.day, 10) - 1);
+      const daily = principal * APY / 365;
+      return {
+        principal,
+        live: principal,
+        hour: principal * APY * hourSec / YEAR,
+        today: principal * APY * daySec / YEAR,
+        month: daily * completedDays,
+        life: 0,
+        daily,
+        apy: APY,
+        chicago: p,
+      };
+    }
+    let state = accrue(0, new Date());
+
+    function paint() {
+      const a = state;
+      document.getElementById("bal").textContent = money(a.live);
+      document.getElementById("hour").textContent = money(a.hour, 6);
+      document.getElementById("today").textContent = money(a.today, 4);
+      document.getElementById("month").textContent = money(a.month);
+      document.getElementById("life").textContent = money(a.life);
+      document.getElementById("daily").textContent = money(a.daily);
+      document.getElementById("apy").textContent = (a.apy * 100).toFixed(2) + "%";
+      const p = a.chicago;
+      document.getElementById("clock").textContent =
+        p.month + "/" + p.day + " " + p.hour + ":" + p.minute + ":" + p.second + " CDT";
+    }
+    function tick() {
+      const input = document.getElementById("principal");
+      state = accrue(parseAmount(input.value), new Date());
+      paint();
+    }
+    function snapshotText() {
+      const a = state;
+      const p = a.chicago;
+      return [
+        "X MONEY cube",
+        p.month + "/" + p.day + "/" + p.year + "  " + p.hour + ":" + p.minute + ":" + p.second + " America/Chicago",
+        "",
+        "BALANCE            " + money(a.live),
+        "THIS HOUR          " + money(a.hour, 6),
+        "TODAY              " + money(a.today, 4),
+        "THIS MONTH         " + money(a.month),
+        "LIFETIME EARNINGS  " + money(a.life),
+        "EARNING            " + (a.apy * 100).toFixed(2) + "%",
+        "DAILY              " + money(a.daily),
+        "",
+        "6% credited monthly per Stored Value Account Appendix 3.",
+        "Midnight Chicago posts today into this month.",
+        "Balance does not move until the month rolls. Not an X login.",
+      ].join("\n");
+    }
+    function setStatus(msg, cls) {
+      const el = document.getElementById("status");
+      el.className = "status" + (cls ? " " + cls : "");
+      el.textContent = msg;
+    }
+
+    const input = document.getElementById("principal");
+    const saved = localStorage.getItem(KEY);
+    if (saved) input.value = saved;
+    input.addEventListener("input", () => {
+      localStorage.setItem(KEY, input.value);
+      tick();
+    });
+    input.addEventListener("blur", () => {
+      const n = parseAmount(input.value);
+      if (input.value.trim() === "") return;
+      input.value = n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      localStorage.setItem(KEY, input.value);
+      tick();
+    });
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snapshotText());
+        setStatus("Copied. Paste it into any email.", "ok");
+      } catch {
+        setStatus("Copy blocked. Select the cube and copy by hand.", "err");
+      }
+    });
+    document.getElementById("send").addEventListener("click", () => {
+      const to = document.getElementById("to").value.trim();
+      if (!to || !to.includes("@")) {
+        setStatus("Put an email address in the box.", "err");
+        return;
+      }
+      const body = encodeURIComponent(snapshotText());
+      const subject = encodeURIComponent("X MONEY cube");
+      window.location.href = "mailto:" + encodeURIComponent(to) + "?subject=" + subject + "&body=" + body;
+      setStatus("Opening your mail app.", "ok");
+    });
+
+    tick();
+    setInterval(tick, 250);
+  </script>
+</body>
+</html>

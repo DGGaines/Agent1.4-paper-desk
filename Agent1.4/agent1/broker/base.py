@@ -1,0 +1,26 @@
+"""Shared broker surface. Paper and live implement the same execute() so the loop cannot special-case."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Mapping, Protocol
+
+from agent1.types import Book, Fill, FlattenNowEquity, Mark, OrderIntent, Position
+
+
+class Broker(Protocol):
+    def cash(self) -> float: ...
+    def positions(self) -> tuple[Position, ...]: ...
+    def set_cash(self, cash: float) -> None: ...
+    def replace_positions(self, positions: tuple[Position, ...]) -> None: ...
+    def mark_excursions(self, marks: Mapping[str, Mark], bars: Mapping[str, tuple] | None = None) -> None: ...
+    def execute(
+        self,
+        intent: OrderIntent,
+        book: Book | None,
+        mark: Mark,
+        now: datetime,
+        position_after: Position | None,
+    ) -> Fill: ...
+    def flatten_now(self, marks: Mapping[str, Mark], books: Mapping[str, Book] | None = None) -> FlattenNowEquity: ...
+    def match_book(self, symbol: str | None = None) -> None: ...

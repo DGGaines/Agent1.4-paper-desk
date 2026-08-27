@@ -1,0 +1,17 @@
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# Household tax rates — never commit
+data/**/tax_profile.json
+# X Money snapshot — never commit (live cube accrues from this)
+data/**/x_money.json
+# Ledger snapshot — never commit (qty from Ledger Live, not the device)
+data/**/ledger.json
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+# Household budget export — never commit
+fred-budget-export/

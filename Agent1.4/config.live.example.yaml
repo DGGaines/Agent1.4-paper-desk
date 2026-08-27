@@ -1,0 +1,117 @@
+# LIVE EXAMPLE — copy to config.live.yaml only when every gate is ready.
+# Do not point this at data/paper. Do not put keys in this file.
+mode: live
+instance_name: live
+live:
+  enabled: false
+  confirm_live: false
+  confirm_phrase: ""
+  venue: kraken
+
+exchanges:
+  - kraken
+  - coinbase
+  - okx
+  - kucoin
+  - gate
+  - bitstamp
+  - bitfinex
+
+blacklist:
+  - bybit
+
+timeframe: 1d
+data_dir: data/live
+scan_seconds: 60
+
+status:
+  host: 127.0.0.1
+  port: 8788
+
+account:
+  starting_equity: 5000
+  seats: 15
+  seat_cap_usd: 250
+  max_position_pct: 0.05
+  cash_reserve_pct: 0.10
+  min_notional: 25
+  target_atr_pct: 0.04
+  atr_period: 14
+
+risk:
+  daily_halt_pct: 0.08
+  max_hold_hours: 720
+  max_new_entries_per_bar: 1
+  max_trades_per_day: 30
+  pair_lock_candles: 1
+  pair_lock_after_stop_candles: 12
+  require_trend_to_enter: true
+  # No new seats once the book is this far off the high of the last
+  # sit_window_days. Never an all-time peak — that locks the book shut forever.
+  sit_drawdown_pct: 0.05
+  sit_window_days: 30
+  # The floor. A rolling window follows a slow grind down and never fires, so
+  # this one is measured off the pile and is terminal until a human looks.
+  deep_stop_pct: 0.25
+
+preserve:
+  equity_pct: 0.85
+  max_entries: 1
+  slot_mult: 0.5
+
+universe:
+  min_venues: 2
+  quote_fallback: [USD, USDT, USDC]
+  kraken_required_for_entry: true
+  no_leveraged_tokens: true
+  top_n_by_volume: 40
+
+fees:
+  taker_bps: 80
+
+fill:
+  slippage_bps: 5
+  max_spread_bps: 50
+
+btc_gate:
+  sma_period: 50
+  timeframe: 4h
+  hard_day_drop_pct: -0.05
+
+regime:
+  adx_trend_min: 20
+  squeeze_lookback: 50
+  squeeze_quartile: 0.25
+  extreme_funding_abs: 0.001
+  adx_period: 14
+
+strategy:
+  sma_trend: 200
+  bb_period: 20
+  bb_std: 2.0
+  donchian_entry: 20
+  donchian_exit: 10
+  exit_kind: donchian_10
+  atr_trail_mult: 2.0
+
+heartbeat_stale_seconds: 180
+
+# Treasury is a ledger. The agent never calls Kraken deposit/withdraw APIs.
+# The only key type that will ever be accepted later: query + trade, no withdraw.
+treasury:
+  venue: kraken
+  min_operating_cash: 100
+  kraken_withdraw_fee_usd: 5
+  allow_withdraw: false
+
+# If-live tax estimate (not a filing). Paper fills are not taxable.
+# Crypto gains are taxable even with 100% P&T. Override via data/<instance>/tax_profile.json
+# filing and state are labels only. Put your real ones in the gitignored
+# data/<instance>/tax_profile.json, not here.
+tax:
+  federal_st_rate: 0.22
+  ar_st_rate: 0.039
+  federal_lt_rate: 0.15
+  ar_lt_inclusion: 0.5
+  filing: unset
+  state: unset

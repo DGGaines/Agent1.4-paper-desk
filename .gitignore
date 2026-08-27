@@ -1,0 +1,34 @@
+# Desk copy. Paper data and secrets stay off the tape.
+# Any data dir at any depth — the save trees carry their own copies of the book.
+**/data/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.cursor/*
+!.cursor/rules/
+
+# Save history and build zips. These live on disk, never on a remote — the save
+# trees under saves/ and artifacts/ contain whole copies of the book, including
+# ledger.json and x_money.json, which the rules above only catch inside data/.
+artifacts/
+saves/
+public/
+*.zip
+
+# Real money snapshots, wherever they land. The .example files are fine.
+**/ledger.json
+**/x_money.json
+**/tax_profile.json
+!**/ledger.example.json
+!**/x_money.example.json
+
+# Editor local state
+.vscode/
+.cursorindexingignore

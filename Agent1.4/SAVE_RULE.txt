@@ -1,0 +1,2 @@
+After every real update: python tools/save_project.py
+The SAVE control on the desk is the zip. The live tree is Agent1.4.
